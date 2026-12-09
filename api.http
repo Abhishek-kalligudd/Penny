@@ -1,0 +1,143 @@
+@baseUrl = http://localhost:8080
+
+### Health Live
+GET {{baseUrl}}/health/live
+
+### Health Ready
+GET {{baseUrl}}/health/ready
+
+### Register
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Priya Nair",
+  "email": "priya@example.com",
+  "password": "Password123!"
+}
+
+### Login (Demo User)
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "demo@penny.in",
+  "password": "DemoPass123!"
+}
+
+### Refresh Token
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{login.response.body.refreshToken}}"
+}
+
+### Logout
+POST {{baseUrl}}/api/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "{{login.response.body.refreshToken}}"
+}
+
+### List Categories
+GET {{baseUrl}}/api/categories
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Create Category
+POST {{baseUrl}}/api/categories
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Subscriptions",
+  "type": "expense"
+}
+
+### Rename Category
+PATCH {{baseUrl}}/api/categories/{{categoryId}}
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Digital Subscriptions"
+}
+
+### Delete Category
+DELETE {{baseUrl}}/api/categories/{{categoryId}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### List Transactions (filtered & paginated)
+GET {{baseUrl}}/api/transactions?type=expense&page=1&size=15&sortBy=date&sortDir=desc
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Create Transaction (₹450.00 = 45000 paise)
+POST {{baseUrl}}/api/transactions
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "categoryId": "{{categoryId}}",
+  "type": "expense",
+  "amountPaise": 45000,
+  "occurredOn": "2026-12-10",
+  "note": "Swiggy lunch"
+}
+
+### Update Transaction
+PUT {{baseUrl}}/api/transactions/{{transactionId}}
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "categoryId": "{{categoryId}}",
+  "type": "expense",
+  "amountPaise": 48500,
+  "occurredOn": "2026-12-10",
+  "note": "Swiggy lunch + delivery"
+}
+
+### Delete Transaction
+DELETE {{baseUrl}}/api/transactions/{{transactionId}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Set / Update Monthly Budget (₹8,000 = 800000 paise)
+PUT {{baseUrl}}/api/budgets
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "categoryId": "{{categoryId}}",
+  "month": "2026-12",
+  "limitPaise": 800000
+}
+
+### List Monthly Budgets
+GET {{baseUrl}}/api/budgets?month=2026-12
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Report: Summary
+GET {{baseUrl}}/api/reports/summary?month=2026-12
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Report: Spending by Category
+GET {{baseUrl}}/api/reports/spending-by-category?month=2026-12
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Report: Monthly Trend (6 months)
+GET {{baseUrl}}/api/reports/monthly-trend?month=2026-12&months=6
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Report: Daily Spending
+GET {{baseUrl}}/api/reports/daily-spending?month=2026-12
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Report: Top 5 Expenses
+GET {{baseUrl}}/api/reports/top-expenses?month=2026-12
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Export Transactions CSV
+GET {{baseUrl}}/api/export/transactions.csv?type=expense&from=2026-12-01&to=2026-12-31
+Authorization: Bearer {{login.response.body.accessToken}}
